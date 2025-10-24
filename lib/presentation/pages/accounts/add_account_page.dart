@@ -26,7 +26,11 @@ class _AddAccountPageState extends State<AddAccountPage> {
   final List<Map<String, dynamic>> _accountTypes = [
     {'value': 'cash', 'label': 'Cash', 'icon': Icons.money},
     {'value': 'bank', 'label': 'Bank', 'icon': Icons.account_balance},
-    {'value': 'ewallet', 'label': 'E-Wallet', 'icon': Icons.account_balance_wallet},
+    {
+      'value': 'ewallet',
+      'label': 'E-Wallet',
+      'icon': Icons.account_balance_wallet,
+    },
     {'value': 'other', 'label': 'Other', 'icon': Icons.credit_card},
   ];
 
@@ -125,12 +129,13 @@ class _AddAccountPageState extends State<AddAccountPage> {
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      childAspectRatio: 2.5,
-                      crossAxisSpacing: 12,
-                      mainAxisSpacing: 12,
-                    ),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          childAspectRatio: 2.5,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                        ),
                     itemCount: _accountTypes.length,
                     itemBuilder: (context, index) {
                       final type = _accountTypes[index];
@@ -208,9 +213,7 @@ class _AddAccountPageState extends State<AddAccountPage> {
                       fillColor: Colors.grey[50],
                     ),
                     keyboardType: TextInputType.number,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
-                    ],
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Please enter starting balance';
@@ -234,10 +237,10 @@ class _AddAccountPageState extends State<AddAccountPage> {
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.check_circle,
-                            color: _isActive
-                                ? AppColors.success
-                                : Colors.grey),
+                        Icon(
+                          Icons.check_circle,
+                          color: _isActive ? AppColors.success : Colors.grey,
+                        ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -295,8 +298,9 @@ class _AddAccountPageState extends State<AddAccountPage> {
                               width: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor:
-                                    AlwaysStoppedAnimation<Color>(Colors.white),
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  Colors.white,
+                                ),
                               ),
                             )
                           : const Text(
@@ -324,13 +328,13 @@ class _AddAccountPageState extends State<AddAccountPage> {
       final balance = double.parse(_balanceController.text.trim());
 
       context.read<AccountBloc>().add(
-            AccountCreate(
-              name: name,
-              type: _selectedType,
-              startingBalance: balance,
-              isActive: _isActive,
-            ),
-          );
+        AccountCreate(
+          name: name,
+          type: _selectedType,
+          startingBalance: balance,
+          isActive: _isActive,
+        ),
+      );
     }
   }
 }

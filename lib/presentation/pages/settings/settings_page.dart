@@ -38,9 +38,9 @@ class _SettingsPageState extends State<SettingsPage> {
     } catch (e) {
       // Handle error silently or show a snackbar
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error loading user data: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Error loading user data: $e')));
       }
     }
   }
@@ -56,9 +56,9 @@ class _SettingsPageState extends State<SettingsPage> {
         } else if (state is AuthUnauthenticated) {
           // Navigate to login page after logout using NavigationService
           NavigationService.pushAndClearStack(const LoginPage());
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Logout berhasil')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(const SnackBar(content: Text('Logout berhasil')));
         }
       },
       child: Scaffold(
@@ -125,7 +125,9 @@ class _SettingsPageState extends State<SettingsPage> {
                         onPressed: () {
                           // TODO: Navigate to edit profile
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Edit profile feature coming soon')),
+                            const SnackBar(
+                              content: Text('Edit profile feature coming soon'),
+                            ),
                           );
                         },
                       ),
@@ -153,7 +155,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 onTap: () {
                   // TODO: Navigate to respective settings page
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Profile settings coming soon')),
+                    const SnackBar(
+                      content: Text('Profile settings coming soon'),
+                    ),
                   );
                 },
               ),
@@ -165,7 +169,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 onTap: () {
                   // TODO: Navigate to respective settings page
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Security settings coming soon')),
+                    const SnackBar(
+                      content: Text('Security settings coming soon'),
+                    ),
                   );
                 },
               ),
@@ -177,7 +183,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 onTap: () {
                   // TODO: Navigate to respective settings page
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Notification settings coming soon')),
+                    const SnackBar(
+                      content: Text('Notification settings coming soon'),
+                    ),
                   );
                 },
               ),
@@ -204,9 +212,14 @@ class _SettingsPageState extends State<SettingsPage> {
                     context: context,
                     applicationName: 'Buku Bisnis App',
                     applicationVersion: '1.0.0',
-                    applicationIcon: const Icon(Icons.account_balance_wallet, size: 48),
+                    applicationIcon: const Icon(
+                      Icons.account_balance_wallet,
+                      size: 48,
+                    ),
                     children: [
-                      const Text('A simple business bookkeeping app to manage your finances.'),
+                      const Text(
+                        'A simple business bookkeeping app to manage your finances.',
+                      ),
                     ],
                   );
                 },

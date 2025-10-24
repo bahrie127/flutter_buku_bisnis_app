@@ -7,8 +7,8 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
   final AccountService _accountService;
 
   AccountBloc({AccountService? accountService})
-      : _accountService = accountService ?? AccountService(),
-        super(const AccountInitial()) {
+    : _accountService = accountService ?? AccountService(),
+      super(const AccountInitial()) {
     on<AccountLoadAll>(_onLoadAll);
     on<AccountLoadById>(_onLoadById);
     on<AccountCreate>(_onCreate);
@@ -32,10 +32,7 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
       print('📊 AccountBloc: Loaded ${response.data.length} accounts');
       print('📊 AccountBloc: Total from meta: ${response.meta.total}');
 
-      emit(AccountLoaded(
-        accounts: response.data,
-        total: response.meta.total,
-      ));
+      emit(AccountLoaded(accounts: response.data, total: response.meta.total));
     } catch (e, stackTrace) {
       print('❌ AccountBloc Error: $e');
       print('📍 StackTrace: $stackTrace');
@@ -130,10 +127,7 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
     try {
       final response = await _accountService.getAccounts();
 
-      emit(AccountLoaded(
-        accounts: response.data,
-        total: response.meta.total,
-      ));
+      emit(AccountLoaded(accounts: response.data, total: response.meta.total));
     } catch (e) {
       emit(AccountError(message: e.toString()));
     }

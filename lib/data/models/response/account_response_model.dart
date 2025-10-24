@@ -50,10 +50,7 @@ class AccountListResponseModel {
   final List<AccountModel> data;
   final AccountMetaModel meta;
 
-  AccountListResponseModel({
-    required this.data,
-    required this.meta,
-  });
+  AccountListResponseModel({required this.data, required this.meta});
 
   factory AccountListResponseModel.fromJson(Map<String, dynamic> json) {
     return AccountListResponseModel(
@@ -76,24 +73,19 @@ class AccountMetaModel {
   final int total;
   final AccountFiltersModel filtersApplied;
 
-  AccountMetaModel({
-    required this.total,
-    required this.filtersApplied,
-  });
+  AccountMetaModel({required this.total, required this.filtersApplied});
 
   factory AccountMetaModel.fromJson(Map<String, dynamic> json) {
     return AccountMetaModel(
       total: json['total'] as int,
       filtersApplied: AccountFiltersModel.fromJson(
-          json['filters_applied'] as Map<String, dynamic>),
+        json['filters_applied'] as Map<String, dynamic>,
+      ),
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'total': total,
-      'filters_applied': filtersApplied.toJson(),
-    };
+    return {'total': total, 'filters_applied': filtersApplied.toJson()};
   }
 }
 
@@ -101,10 +93,7 @@ class AccountFiltersModel {
   final String? search;
   final bool? isActive;
 
-  AccountFiltersModel({
-    this.search,
-    this.isActive,
-  });
+  AccountFiltersModel({this.search, this.isActive});
 
   factory AccountFiltersModel.fromJson(Map<String, dynamic> json) {
     // Parse is_active - backend might send as string "true"/"false" or boolean
@@ -127,10 +116,7 @@ class AccountFiltersModel {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'search': search,
-      'is_active': isActive,
-    };
+    return {'search': search, 'is_active': isActive};
   }
 }
 
@@ -138,10 +124,7 @@ class AccountCreateResponseModel {
   final String message;
   final AccountModel data;
 
-  AccountCreateResponseModel({
-    required this.message,
-    required this.data,
-  });
+  AccountCreateResponseModel({required this.message, required this.data});
 
   factory AccountCreateResponseModel.fromJson(Map<String, dynamic> json) {
     return AccountCreateResponseModel(
@@ -151,29 +134,20 @@ class AccountCreateResponseModel {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'message': message,
-      'data': data.toJson(),
-    };
+    return {'message': message, 'data': data.toJson()};
   }
 }
 
 class AccountDeleteResponseModel {
   final String message;
 
-  AccountDeleteResponseModel({
-    required this.message,
-  });
+  AccountDeleteResponseModel({required this.message});
 
   factory AccountDeleteResponseModel.fromJson(Map<String, dynamic> json) {
-    return AccountDeleteResponseModel(
-      message: json['message'] as String,
-    );
+    return AccountDeleteResponseModel(message: json['message'] as String);
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'message': message,
-    };
+    return {'message': message};
   }
 }

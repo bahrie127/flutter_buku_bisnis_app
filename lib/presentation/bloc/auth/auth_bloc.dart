@@ -14,10 +14,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     AuthService? authService,
     ApiService? apiService,
     AuthLocalDataSource? authLocalDataSource,
-  })  : _authService = authService ?? AuthService(),
-        _apiService = apiService ?? ApiService(),
-        _authLocalDataSource = authLocalDataSource ?? AuthLocalDataSource(),
-        super(const AuthInitial()) {
+  }) : _authService = authService ?? AuthService(),
+       _apiService = apiService ?? ApiService(),
+       _authLocalDataSource = authLocalDataSource ?? AuthLocalDataSource(),
+       super(const AuthInitial()) {
     on<AuthLoginRequested>(_onLoginRequested);
     on<AuthRegisterRequested>(_onRegisterRequested);
     on<AuthLogoutRequested>(_onLogoutRequested);
@@ -39,10 +39,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
       // Token and user data already saved by auth_service.login()
       // Just emit authenticated state
-      emit(AuthAuthenticated(
-        user: response.user,
-        token: response.token,
-      ));
+      emit(AuthAuthenticated(user: response.user, token: response.token));
     } catch (e) {
       emit(AuthError(message: e.toString()));
     }
@@ -89,17 +86,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     emit(const AuthLoading());
-    
+
     final isAuthenticated = await _authService.isAuthenticated();
     final token = await _authService.getAuthToken();
     final savedUser = await _authService.getSavedUserData();
 
     if (isAuthenticated && token != null && savedUser != null) {
       // User is authenticated with saved data
-      emit(AuthAuthenticated(
-        user: savedUser,
-        token: token,
-      ));
+      emit(AuthAuthenticated(user: savedUser, token: token));
     } else {
       // Not authenticated or missing data
       await _authLocalDataSource.clearAuthData();
@@ -115,10 +109,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final response = await _authService.getCurrentUser();
       final token = await _apiService.getAuthToken();
 
-      emit(AuthAuthenticated(
-        user: response.user,
-        token: token,
-      ));
+      emit(AuthAuthenticated(user: response.user, token: token));
     } catch (e) {
       emit(AuthError(message: e.toString()));
     }

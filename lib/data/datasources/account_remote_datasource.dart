@@ -7,7 +7,7 @@ class AccountRemoteDataSource {
   final ApiService _apiService;
 
   AccountRemoteDataSource({ApiService? apiService})
-      : _apiService = apiService ?? ApiService();
+    : _apiService = apiService ?? ApiService();
 
   /// Get all accounts with optional filters
   /// GET /api/accounts
@@ -34,11 +34,14 @@ class AccountRemoteDataSource {
         queryParameters: queryParameters,
       );
 
-      print('✅ AccountRemoteDataSource: Response status ${response.statusCode}');
+      print(
+        '✅ AccountRemoteDataSource: Response status ${response.statusCode}',
+      );
       print('✅ Response data type: ${response.data.runtimeType}');
 
       return AccountListResponseModel.fromJson(
-          response.data as Map<String, dynamic>);
+        response.data as Map<String, dynamic>,
+      );
     } on DioException catch (e) {
       print('❌ AccountRemoteDataSource: DioException ${e.message}');
       print('❌ Response: ${e.response?.data}');
@@ -84,7 +87,8 @@ class AccountRemoteDataSource {
       );
 
       return AccountCreateResponseModel.fromJson(
-          response.data as Map<String, dynamic>);
+        response.data as Map<String, dynamic>,
+      );
     } on DioException catch (e) {
       throw _handleError(e);
     }
@@ -113,7 +117,8 @@ class AccountRemoteDataSource {
       );
 
       return AccountCreateResponseModel.fromJson(
-          response.data as Map<String, dynamic>);
+        response.data as Map<String, dynamic>,
+      );
     } on DioException catch (e) {
       throw _handleError(e);
     }
@@ -128,7 +133,8 @@ class AccountRemoteDataSource {
       );
 
       return AccountDeleteResponseModel.fromJson(
-          response.data as Map<String, dynamic>);
+        response.data as Map<String, dynamic>,
+      );
     } on DioException catch (e) {
       throw _handleError(e);
     }

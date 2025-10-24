@@ -81,15 +81,16 @@ class _AccountsPageState extends State<AccountsPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.error_outline,
-                      size: 64, color: AppColors.error),
+                  Icon(Icons.error_outline, size: 64, color: AppColors.error),
                   const SizedBox(height: 16),
                   Text(state.message),
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
                     icon: const Icon(Icons.refresh, color: Colors.white),
-                    label: const Text('Retry',
-                        style: TextStyle(color: Colors.white)),
+                    label: const Text(
+                      'Retry',
+                      style: TextStyle(color: Colors.white),
+                    ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                     ),
@@ -107,7 +108,9 @@ class _AccountsPageState extends State<AccountsPage> {
 
             // Calculate totals
             double totalBalance = accounts.fold(
-                0.0, (sum, acc) => sum + double.parse(acc.startingBalance));
+              0.0,
+              (sum, acc) => sum + double.parse(acc.startingBalance),
+            );
 
             return Column(
               children: [
@@ -146,33 +149,43 @@ class _AccountsPageState extends State<AccountsPage> {
                         if (_selectedFilter != 'All') {
                           setState(() => _selectedFilter = 'All');
                           print('🔍 Filter changed to: All');
-                          context
-                              .read<AccountBloc>()
-                              .add(const AccountLoadAll());
+                          context.read<AccountBloc>().add(
+                            const AccountLoadAll(),
+                          );
                         }
                       }),
                       const SizedBox(width: 8),
                       _buildFilterChip(
-                          'Active', _selectedFilter == 'Active', () {
-                        if (_selectedFilter != 'Active') {
-                          setState(() => _selectedFilter = 'Active');
-                          print('🔍 Filter changed to: Active (isActive: true)');
-                          context
-                              .read<AccountBloc>()
-                              .add(const AccountLoadAll(isActive: true));
-                        }
-                      }),
+                        'Active',
+                        _selectedFilter == 'Active',
+                        () {
+                          if (_selectedFilter != 'Active') {
+                            setState(() => _selectedFilter = 'Active');
+                            print(
+                              '🔍 Filter changed to: Active (isActive: true)',
+                            );
+                            context.read<AccountBloc>().add(
+                              const AccountLoadAll(isActive: true),
+                            );
+                          }
+                        },
+                      ),
                       const SizedBox(width: 8),
                       _buildFilterChip(
-                          'Inactive', _selectedFilter == 'Inactive', () {
-                        if (_selectedFilter != 'Inactive') {
-                          setState(() => _selectedFilter = 'Inactive');
-                          print('🔍 Filter changed to: Inactive (isActive: false)');
-                          context
-                              .read<AccountBloc>()
-                              .add(const AccountLoadAll(isActive: false));
-                        }
-                      }),
+                        'Inactive',
+                        _selectedFilter == 'Inactive',
+                        () {
+                          if (_selectedFilter != 'Inactive') {
+                            setState(() => _selectedFilter = 'Inactive');
+                            print(
+                              '🔍 Filter changed to: Inactive (isActive: false)',
+                            );
+                            context.read<AccountBloc>().add(
+                              const AccountLoadAll(isActive: false),
+                            );
+                          }
+                        },
+                      ),
                     ],
                   ),
                 ),
@@ -188,7 +201,9 @@ class _AccountsPageState extends State<AccountsPage> {
                               Icon(
                                 Icons.search_off_rounded,
                                 size: 80,
-                                color: AppColors.textSecondary.withValues(alpha: 0.5),
+                                color: AppColors.textSecondary.withValues(
+                                  alpha: 0.5,
+                                ),
                               ),
                               const SizedBox(height: 16),
                               Text(
@@ -204,8 +219,8 @@ class _AccountsPageState extends State<AccountsPage> {
                                 _selectedFilter == 'Inactive'
                                     ? 'No inactive accounts available'
                                     : _selectedFilter == 'Active'
-                                        ? 'No active accounts available'
-                                        : 'No accounts available',
+                                    ? 'No active accounts available'
+                                    : 'No accounts available',
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: AppColors.textSecondary,
@@ -215,11 +230,14 @@ class _AccountsPageState extends State<AccountsPage> {
                               ElevatedButton.icon(
                                 onPressed: () {
                                   setState(() => _selectedFilter = 'All');
-                                  context
-                                      .read<AccountBloc>()
-                                      .add(const AccountLoadAll());
+                                  context.read<AccountBloc>().add(
+                                    const AccountLoadAll(),
+                                  );
                                 },
-                                icon: const Icon(Icons.refresh, color: Colors.white),
+                                icon: const Icon(
+                                  Icons.refresh,
+                                  color: Colors.white,
+                                ),
                                 label: const Text(
                                   'Show All Accounts',
                                   style: TextStyle(color: Colors.white),
@@ -237,108 +255,118 @@ class _AccountsPageState extends State<AccountsPage> {
                         )
                       : RefreshIndicator(
                           onRefresh: () async {
-                            context.read<AccountBloc>().add(const AccountRefresh());
+                            context.read<AccountBloc>().add(
+                              const AccountRefresh(),
+                            );
                           },
                           child: ListView.builder(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             itemCount: accounts.length,
                             itemBuilder: (context, index) {
                               final account = accounts[index];
-                              final balance = double.parse(account.startingBalance);
+                              final balance = double.parse(
+                                account.startingBalance,
+                              );
 
                               return Card(
                                 margin: const EdgeInsets.only(bottom: 12),
                                 elevation: 2,
                                 child: ListTile(
-                            contentPadding: const EdgeInsets.all(16),
-                            leading: CircleAvatar(
-                              backgroundColor: AppColors.primary,
-                              child: Icon(
-                                _getIconForType(account.type),
-                                color: Colors.white,
-                              ),
-                            ),
-                            title: Text(
-                              account.name,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                              ),
-                            ),
-                            subtitle: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const SizedBox(height: 4),
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 2,
+                                  contentPadding: const EdgeInsets.all(16),
+                                  leading: CircleAvatar(
+                                    backgroundColor: AppColors.primary,
+                                    child: Icon(
+                                      _getIconForType(account.type),
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  title: Text(
+                                    account.name,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                  subtitle: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const SizedBox(height: 4),
+                                      Row(
+                                        children: [
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 8,
+                                              vertical: 2,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: AppColors.primary
+                                                  .withValues(alpha: 0.1),
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                            child: Text(
+                                              _getTypeLabel(account.type),
+                                              style: TextStyle(
+                                                color: AppColors.primary,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.primary
-                                            .withValues(alpha: 0.1),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: Text(
-                                        _getTypeLabel(account.type),
+                                    ],
+                                  ),
+                                  trailing: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        _formatCurrency(balance.abs()),
                                         style: TextStyle(
-                                          color: AppColors.primary,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 16,
+                                          color: balance >= 0
+                                              ? AppColors.income
+                                              : AppColors.expense,
                                         ),
                                       ),
-                                    ),
-                                  ],
+                                      const SizedBox(height: 4),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: account.isActive
+                                              ? AppColors.success
+                                              : AppColors.error,
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          account.isActive
+                                              ? 'Active'
+                                              : 'Inactive',
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  onTap: () {
+                                    _showAccountDetail(context, account);
+                                  },
                                 ),
-                              ],
-                            ),
-                            trailing: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(
-                                  _formatCurrency(balance.abs()),
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                    color: balance >= 0
-                                        ? AppColors.income
-                                        : AppColors.expense,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 6,
-                                    vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: account.isActive
-                                        ? AppColors.success
-                                        : AppColors.error,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Text(
-                                    account.isActive ? 'Active' : 'Inactive',
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            onTap: () {
-                              _showAccountDetail(context, account);
+                              );
                             },
                           ),
-                        );
-                      },
-                    ),
-                  ),
+                        ),
                 ),
               ],
             );
@@ -401,8 +429,6 @@ class _AccountsPageState extends State<AccountsPage> {
       ),
     );
   }
-
-
 
   IconData _getIconForType(String type) {
     switch (type.toLowerCase()) {
@@ -496,8 +522,9 @@ class _AccountsPageState extends State<AccountsPage> {
       onTap: onTap,
       child: Chip(
         label: Text(label),
-        backgroundColor:
-            isSelected ? AppColors.primary.withValues(alpha: 0.2) : AppColors.surface,
+        backgroundColor: isSelected
+            ? AppColors.primary.withValues(alpha: 0.2)
+            : AppColors.surface,
         labelStyle: TextStyle(
           color: isSelected ? AppColors.primary : AppColors.textSecondary,
           fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
@@ -509,8 +536,6 @@ class _AccountsPageState extends State<AccountsPage> {
   String _formatCurrency(double amount) {
     return 'Rp ${amount.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (match) => '${match.group(1)}.')}';
   }
-
-
 
   void _showAccountDetail(BuildContext context, AccountModel account) {
     final balance = double.parse(account.startingBalance);
@@ -574,10 +599,7 @@ class _AccountsPageState extends State<AccountsPage> {
             ),
             const SizedBox(height: 24),
             _buildDetailRow('Type', _getTypeLabel(account.type)),
-            _buildDetailRow(
-              'Status',
-              account.isActive ? 'Active' : 'Inactive',
-            ),
+            _buildDetailRow('Status', account.isActive ? 'Active' : 'Inactive'),
             _buildDetailRow(
               'Created At',
               _formatDetailDate(DateTime.parse(account.createdAt)),
@@ -598,7 +620,8 @@ class _AccountsPageState extends State<AccountsPage> {
                       // TODO: Navigate to edit account
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                            content: Text('Edit feature coming soon')),
+                          content: Text('Edit feature coming soon'),
+                        ),
                       );
                     },
                   ),
@@ -607,8 +630,10 @@ class _AccountsPageState extends State<AccountsPage> {
                 Expanded(
                   child: OutlinedButton.icon(
                     icon: const Icon(Icons.delete, color: AppColors.error),
-                    label: const Text('Delete',
-                        style: TextStyle(color: AppColors.error)),
+                    label: const Text(
+                      'Delete',
+                      style: TextStyle(color: AppColors.error),
+                    ),
                     onPressed: () {
                       Navigator.pop(context);
                       _confirmDelete(context, account);
@@ -629,7 +654,8 @@ class _AccountsPageState extends State<AccountsPage> {
       builder: (context) => AlertDialog(
         title: const Text('Delete Account'),
         content: Text(
-            'Are you sure you want to delete "${account.name}"? This action cannot be undone.'),
+          'Are you sure you want to delete "${account.name}"? This action cannot be undone.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -640,8 +666,10 @@ class _AccountsPageState extends State<AccountsPage> {
               Navigator.pop(context);
               context.read<AccountBloc>().add(AccountDelete(id: account.id));
             },
-            child: const Text('Delete',
-                style: TextStyle(color: AppColors.error)),
+            child: const Text(
+              'Delete',
+              style: TextStyle(color: AppColors.error),
+            ),
           ),
         ],
       ),

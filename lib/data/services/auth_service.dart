@@ -9,8 +9,8 @@ class AuthService {
   AuthService({
     AuthRemoteDataSource? remoteDataSource,
     AuthLocalDataSource? localDataSource,
-  })  : _remoteDataSource = remoteDataSource ?? AuthRemoteDataSource(),
-        _localDataSource = localDataSource ?? AuthLocalDataSource();
+  }) : _remoteDataSource = remoteDataSource ?? AuthRemoteDataSource(),
+       _localDataSource = localDataSource ?? AuthLocalDataSource();
 
   /// Register a new user
   Future<RegisterResponseModel> register({
@@ -36,41 +36,41 @@ class AuthService {
       email: email,
       password: password,
     );
-    
+
     // Save auth token and user data to local storage
     await _localDataSource.saveAuthToken(response.token);
     await _localDataSource.saveUserData(response.user);
-    
+
     return response;
   }
 
   /// Get current authenticated user
   Future<GetCurrentUserResponseModel> getCurrentUser() async {
     final response = await _remoteDataSource.getCurrentUser();
-    
+
     // Save user data to local storage
     await _localDataSource.saveUserData(response.user);
-    
+
     return response;
   }
 
   /// Get authenticated user (alternative endpoint)
   Future<UserModel> getAuthenticatedUser() async {
     final user = await _remoteDataSource.getAuthenticatedUser();
-    
+
     // Save user data to local storage
     await _localDataSource.saveUserData(user);
-    
+
     return user;
   }
 
   /// Logout user and revoke all tokens
   Future<LogoutResponseModel> logout() async {
     final response = await _remoteDataSource.logout();
-    
+
     // Clear local auth data
     await _localDataSource.clearAuthData();
-    
+
     return response;
   }
 
