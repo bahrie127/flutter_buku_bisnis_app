@@ -228,6 +228,11 @@ class _AddAccountPageState extends State<AddAccountPage> {
                       if (value == null || value.isEmpty) {
                         return 'Please enter starting balance';
                       }
+                      // Remove all non-digit characters (including dots/commas)
+                      final digitsOnly = value.replaceAll(RegExp(r'[^\d]'), '');
+                      if (digitsOnly.isEmpty || double.tryParse(digitsOnly) == null) {
+                        return 'Please enter a valid balance';
+                      }
                       return null;
                     },
                     enabled: !isLoading,

@@ -278,8 +278,9 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                     if (value == null || value.isEmpty) {
                       return 'Amount is required';
                     }
-                    final digitsOnly = value.replaceAll(',', '');
-                    if (double.tryParse(digitsOnly) == null) {
+                    // Remove all non-digit characters (including dots/commas)
+                    final digitsOnly = value.replaceAll(RegExp(r'[^\d]'), '');
+                    if (digitsOnly.isEmpty || double.tryParse(digitsOnly) == null) {
                       return 'Please enter a valid amount';
                     }
                     return null;
