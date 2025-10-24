@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/navigation/navigation_service.dart';
+import '../../bloc/auth/auth_bloc.dart';
+import '../../bloc/auth/auth_event.dart';
+import '../../bloc/auth/auth_state.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -18,7 +22,6 @@ class _RegisterPageState extends State<RegisterPage> {
   final _confirmPasswordController = TextEditingController();
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
-  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -31,8 +34,26 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
+    return BlocConsumer<AuthBloc, AuthState>(
+      listener: (context, state) {
+        if (state is AuthRegistrationSuccess) {
+          // Show success message and navigate back to login
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message)),
+          );
+          NavigationService.pop();
+        } else if (state is AuthError) {
+          // Show error message
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message)),
+          );
+        }
+      },
+      builder: (context, state) {
+        final isLoading = state is AuthLoading;
+
+        return Scaffold(
+          appBar: AppBar(
         title: const Text(AppStrings.createAccount),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -167,8 +188,8 @@ class _RegisterPageState extends State<RegisterPage> {
 
                 // Register Button
                 ElevatedButton(
-                  onPressed: _isLoading ? null : _handleRegister,
-                  child: _isLoading
+                  onPressed: isLoading ? null : _handleRegister,
+                  child: isLoading
                       ? const SizedBox(
                           height: 20,
                           width: 20,
@@ -196,41 +217,21 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
         ),
       ),
+        );
+      },
     );
   }
 
-  void _handleRegister() async {
+  void _handleRegister() {
     if (_formKey.currentState!.validate()) {
-      setState(() {
-        _isLoading = true;
-      });
-
-      try {
-        // TODO: Implement register logic
-        await Future.delayed(const Duration(seconds: 2)); // Simulate API call
-
-        if (mounted) {
-          // Show success message and navigate back to login
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Registration successful! Please login.'),
+      context.read<AuthBloc>().add(
+            AuthRegisterRequested(
+              name: _nameController.text.trim(),
+              email: _emailController.text.trim(),
+              password: _passwordController.text,
+              passwordConfirmation: _confirmPasswordController.text,
             ),
           );
-          NavigationService.pop();
-        }
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Registration failed: ${e.toString()}')),
-          );
-        }
-      } finally {
-        if (mounted) {
-          setState(() {
-            _isLoading = false;
-          });
-        }
-      }
     }
   }
 }

@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/navigation/navigation_service.dart';
+import '../dashboard/dashboard_page.dart';
+import '../transactions/transactions_page.dart';
+import '../accounts/accounts_page.dart';
 
 class ReportsPage extends StatefulWidget {
   const ReportsPage({super.key});
@@ -60,7 +64,7 @@ class _ReportsPageState extends State<ReportsPage> {
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            // NavigationService.pushReplacement(const DashboardPage());
+            NavigationService.pushReplacement(const DashboardPage());
           },
         ),
       ),
@@ -352,19 +356,16 @@ class _ReportsPageState extends State<ReportsPage> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
           // Navigate to respective pages
           switch (index) {
             case 0:
-              // NavigationService.pushReplacement(const DashboardPage());
+              NavigationService.pushReplacement(const DashboardPage());
               break;
             case 1:
-              // NavigationService.pushReplacement(const TransactionsPage());
+              NavigationService.pushReplacement(const TransactionsPage());
               break;
             case 2:
-              // NavigationService.pushReplacement(const AccountsPage());
+              NavigationService.pushReplacement(const AccountsPage());
               break;
             case 3:
               // Already on reports
