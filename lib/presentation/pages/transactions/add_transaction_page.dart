@@ -407,9 +407,9 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                           ? null
                           : () {
                               if (_formKey.currentState!.validate()) {
-                                // Parse amount
+                                // Parse amount - remove all non-digit characters
                                 final amount = double.parse(
-                                  _amountController.text.replaceAll(',', ''),
+                                  _amountController.text.replaceAll(RegExp(r'[^\d]'), ''),
                                 );
 
                                 // Format date to yyyy-MM-dd
