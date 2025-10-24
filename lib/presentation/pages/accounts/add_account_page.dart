@@ -336,7 +336,10 @@ class _AddAccountPageState extends State<AddAccountPage> {
     if (_formKey.currentState!.validate()) {
       final name = _nameController.text.trim();
       // Remove all non-digit characters (dots, commas, spaces) before parsing
-      final balanceText = _balanceController.text.trim().replaceAll(RegExp(r'[^\d]'), '');
+      final balanceText = _balanceController.text.trim().replaceAll(
+        RegExp(r'[^\d]'),
+        '',
+      );
       final balance = double.parse(balanceText);
 
       context.read<AccountBloc>().add(
