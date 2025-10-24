@@ -34,13 +34,15 @@ class _DashboardPageState extends State<DashboardPage> {
   void _loadDashboardData() {
     // Load statistics
     context.read<TransactionBloc>().add(const TransactionLoadStatistics());
-    
+
     // Load recent transactions (5 latest)
-    context.read<TransactionBloc>().add(const TransactionLoadAll(
-      perPage: 5,
-      sortBy: 'created_at',
-      sortOrder: 'desc',
-    ));
+    context.read<TransactionBloc>().add(
+      const TransactionLoadAll(
+        perPage: 5,
+        sortBy: 'created_at',
+        sortOrder: 'desc',
+      ),
+    );
   }
 
   @override
@@ -105,7 +107,8 @@ class _DashboardPageState extends State<DashboardPage> {
                     }
 
                     final totalIncome = double.tryParse(stats.totalIncome) ?? 0;
-                    final totalExpense = double.tryParse(stats.totalExpense) ?? 0;
+                    final totalExpense =
+                        double.tryParse(stats.totalExpense) ?? 0;
                     final netAmount = double.tryParse(stats.netAmount) ?? 0;
 
                     return Column(
@@ -170,15 +173,15 @@ class _DashboardPageState extends State<DashboardPage> {
                   children: [
                     Text(
                       AppStrings.recentTransactions,
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleLarge
-                          ?.copyWith(fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     TextButton(
                       onPressed: () {
                         NavigationService.pushReplacement(
-                            const TransactionsPage());
+                          const TransactionsPage(),
+                        );
                       },
                       child: const Text(AppStrings.viewAll),
                     ),
@@ -235,7 +238,9 @@ class _DashboardPageState extends State<DashboardPage> {
                         return _buildTransactionItem(
                           title: transaction.note ?? 'No note',
                           description:
-                              transaction.counterparty ?? transaction.category?.name ?? 'No category',
+                              transaction.counterparty ??
+                              transaction.category?.name ??
+                              'No category',
                           amount: double.parse(transaction.amount),
                           isIncome: isIncome,
                           date: DateTime.parse(transaction.date),
@@ -249,49 +254,49 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
         ),
         bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: (index) {
-          setState(() {
-            _selectedIndex = index;
-          });
-          // Navigate to respective pages
-          switch (index) {
-            case 0:
-              // Already on dashboard
-              break;
-            case 1:
-              NavigationService.pushReplacement(const TransactionsPage());
-              break;
-            case 2:
-              NavigationService.pushReplacement(const CategoriesPage());
-              break;
-            case 3:
-              NavigationService.pushReplacement(const AccountsPage());
-              break;
-          }
-        },
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.textSecondary,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard),
-            label: AppStrings.dashboard,
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.receipt_long),
-            label: AppStrings.transactions,
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.category),
-            label: 'Categories',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.account_balance),
-            label: AppStrings.accounts,
-          ),
-        ],
-      ),
+          currentIndex: _selectedIndex,
+          onTap: (index) {
+            setState(() {
+              _selectedIndex = index;
+            });
+            // Navigate to respective pages
+            switch (index) {
+              case 0:
+                // Already on dashboard
+                break;
+              case 1:
+                NavigationService.pushReplacement(const TransactionsPage());
+                break;
+              case 2:
+                NavigationService.pushReplacement(const CategoriesPage());
+                break;
+              case 3:
+                NavigationService.pushReplacement(const AccountsPage());
+                break;
+            }
+          },
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: AppColors.primary,
+          unselectedItemColor: AppColors.textSecondary,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.dashboard),
+              label: AppStrings.dashboard,
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.receipt_long),
+              label: AppStrings.transactions,
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.category),
+              label: 'Categories',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.account_balance),
+              label: AppStrings.accounts,
+            ),
+          ],
+        ),
         floatingActionButton: FloatingActionButton(
           onPressed: () {
             NavigationService.push(const AddTransactionPage());
@@ -319,10 +324,7 @@ class _DashboardPageState extends State<DashboardPage> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           gradient: LinearGradient(
-            colors: [
-              color.withOpacity(0.1),
-              color.withOpacity(0.05),
-            ],
+            colors: [color.withOpacity(0.1), color.withOpacity(0.05)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -337,8 +339,10 @@ class _DashboardPageState extends State<DashboardPage> {
                 const Spacer(),
                 if (count != null)
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: color.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(12),
@@ -360,20 +364,18 @@ class _DashboardPageState extends State<DashboardPage> {
                 Text(
                   title,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
+                    color: AppColors.textSecondary,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  isCount
-                      ? amount.toInt().toString()
-                      : _formatCurrency(amount),
+                  isCount ? amount.toInt().toString() : _formatCurrency(amount),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: color,
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

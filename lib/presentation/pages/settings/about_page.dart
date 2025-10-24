@@ -73,10 +73,7 @@ class AboutPage extends StatelessWidget {
             // About Developer Section
             const Text(
               'About Developer',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
 
@@ -130,10 +127,7 @@ class AboutPage extends StatelessWidget {
                     const SizedBox(height: 20),
                     const Text(
                       'Learn Flutter development with comprehensive tutorials and real-world projects. Build professional mobile applications from scratch.',
-                      style: TextStyle(
-                        fontSize: 14,
-                        height: 1.5,
-                      ),
+                      style: TextStyle(fontSize: 14, height: 1.5),
                     ),
                   ],
                 ),
@@ -144,10 +138,7 @@ class AboutPage extends StatelessWidget {
             // Contact Information
             const Text(
               'Get in Touch',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
 
@@ -244,11 +235,7 @@ class AboutPage extends StatelessWidget {
                   color: iconColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(
-                  icon,
-                  color: iconColor,
-                  size: 24,
-                ),
+                child: Icon(icon, color: iconColor, size: 24),
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -273,11 +260,7 @@ class AboutPage extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                Icons.open_in_new,
-                color: AppColors.textSecondary,
-                size: 20,
-              ),
+              Icon(Icons.open_in_new, color: AppColors.textSecondary, size: 20),
             ],
           ),
         ),
