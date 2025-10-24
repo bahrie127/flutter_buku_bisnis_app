@@ -9,6 +9,7 @@ import '../../../presentation/bloc/auth/auth_bloc.dart';
 import '../../../presentation/bloc/auth/auth_state.dart';
 import '../../../presentation/bloc/auth/auth_event.dart';
 import '../auth/login_page.dart';
+import 'about_page.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -137,7 +138,29 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               const SizedBox(height: 24),
 
-              // Settings Menu
+              // App Settings
+              Text(
+                'App Settings',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              _buildSettingsItem(
+                context,
+                icon: Icons.info_outline,
+                title: 'About',
+                subtitle: 'App version and information',
+                onTap: () {
+                  NavigationService.push(const AboutPage());
+                },
+              ),
+
+              const SizedBox(height: 24),
+
+              // Account Settings
               Text(
                 'Account Settings',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -186,41 +209,6 @@ class _SettingsPageState extends State<SettingsPage> {
                     const SnackBar(
                       content: Text('Notification settings coming soon'),
                     ),
-                  );
-                },
-              ),
-
-              const SizedBox(height: 24),
-
-              Text(
-                'App Settings',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              _buildSettingsItem(
-                context,
-                icon: Icons.info_outline,
-                title: 'About',
-                subtitle: 'App version and information',
-                onTap: () {
-                  // TODO: Navigate to respective settings page
-                  showAboutDialog(
-                    context: context,
-                    applicationName: 'Buku Bisnis App',
-                    applicationVersion: '1.0.0',
-                    applicationIcon: const Icon(
-                      Icons.account_balance_wallet,
-                      size: 48,
-                    ),
-                    children: [
-                      const Text(
-                        'A simple business bookkeeping app to manage your finances.',
-                      ),
-                    ],
                   );
                 },
               ),

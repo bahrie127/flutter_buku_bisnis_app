@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/navigation/navigation_service.dart';
+import '../../../core/utils/currency_input_formatter.dart';
 import '../../bloc/account/account_bloc.dart';
 import '../../bloc/account/account_event.dart';
 import '../../bloc/account/account_state.dart';
@@ -204,8 +204,18 @@ class _AddAccountPageState extends State<AddAccountPage> {
                     controller: _balanceController,
                     decoration: InputDecoration(
                       hintText: '0',
-                      prefixIcon: const Icon(Icons.attach_money),
-                      prefixText: 'Rp ',
+                      prefixIcon: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: Text(
+                          'Rp',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                      ),
+                      prefixIconConstraints: const BoxConstraints(minWidth: 50),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -213,7 +223,7 @@ class _AddAccountPageState extends State<AddAccountPage> {
                       fillColor: Colors.grey[50],
                     ),
                     keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    inputFormatters: [CurrencyInputFormatter()],
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Please enter starting balance';
@@ -325,7 +335,9 @@ class _AddAccountPageState extends State<AddAccountPage> {
   void _handleSubmit() {
     if (_formKey.currentState!.validate()) {
       final name = _nameController.text.trim();
-      final balance = double.parse(_balanceController.text.trim());
+      // Remove thousand separators before parsing
+      final balanceText = _balanceController.text.trim().replaceAll(',', '');
+      final balance = double.parse(balanceText);
 
       context.read<AccountBloc>().add(
         AccountCreate(

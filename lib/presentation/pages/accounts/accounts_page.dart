@@ -9,7 +9,7 @@ import '../../bloc/account/account_event.dart';
 import '../../bloc/account/account_state.dart';
 import '../dashboard/dashboard_page.dart';
 import '../transactions/transactions_page.dart';
-import '../reports/reports_page.dart';
+import '../categories/categories_page.dart';
 import 'add_account_page.dart';
 
 class AccountsPage extends StatefulWidget {
@@ -20,7 +20,7 @@ class AccountsPage extends StatefulWidget {
 }
 
 class _AccountsPageState extends State<AccountsPage> {
-  int _selectedIndex = 2; // Accounts tab
+  int _selectedIndex = 3; // Accounts tab
   String _selectedFilter = 'All';
 
   @override
@@ -391,10 +391,10 @@ class _AccountsPageState extends State<AccountsPage> {
               NavigationService.pushReplacement(const TransactionsPage());
               break;
             case 2:
-              // Already on accounts
+              NavigationService.pushReplacement(const CategoriesPage());
               break;
             case 3:
-              NavigationService.pushReplacement(const ReportsPage());
+              // Already on accounts
               break;
           }
         },
@@ -411,12 +411,12 @@ class _AccountsPageState extends State<AccountsPage> {
             label: AppStrings.transactions,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.account_balance),
-            label: AppStrings.accounts,
+            icon: Icon(Icons.category),
+            label: 'Categories',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.assessment),
-            label: AppStrings.reports,
+            icon: Icon(Icons.account_balance),
+            label: AppStrings.accounts,
           ),
         ],
       ),
